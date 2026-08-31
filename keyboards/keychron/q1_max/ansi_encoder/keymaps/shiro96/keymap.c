@@ -84,3 +84,13 @@ bool process_record_user(uint16_t keycode, keyrecord_t *record) {
     // 3. どちらでも処理されなかった通常のキーは、デフォルトの動作を許可する
     return true;
 }
+
+bool rgb_matrix_indicators_user(void) {
+    // レイヤー3 (WIN_FN) が有効な場合
+    if (IS_LAYER_ON(WIN_FN)) {
+        // インデックス72〜73のLEDを紫色に設定
+        rgb_matrix_set_color(72, 255, 0, 255);
+        rgb_matrix_set_color(73, 255, 0, 255);
+    }
+    return true;
+}
